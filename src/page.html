@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CONTENT_SECURITY_POLICY}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NoveraSwap receipt checker</title>
+<style>
+:root { color-scheme: light dark; --text: #16181d; --soft: #4a5160; --page: #ffffff; --edge: #9aa1ae; --good: #0b6b3a; --bad: #a11b1b; --mark: #eef1f5; }
+@media (prefers-color-scheme: dark) {
+  :root { --text: #e9ebf0; --soft: #b3bac6; --page: #14161a; --edge: #6b7382; --good: #6fd39b; --bad: #ff8f8f; --mark: #22262d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: var(--page); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; gap: 1.25rem; max-width: 46rem; margin: 0 auto; }
+h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+h2 { margin: 0; font-size: 1.15rem; }
+p { margin: 0; }
+section, details > div { display: grid; gap: 0.6rem; }
+label { font-weight: 600; }
+textarea, input { padding: 0.5rem; border: 1px solid var(--edge); border-radius: 0.3rem; background: var(--page); color: var(--text); font: 0.9rem/1.4 ui-monospace, monospace; }
+textarea { min-height: 11rem; resize: vertical; }
+button { justify-self: start; padding: 0.55rem 1.1rem; border: 1px solid var(--text); border-radius: 0.3rem; background: var(--text); color: var(--page); font: inherit; font-weight: 600; cursor: pointer; }
+:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+details { border: 1px solid var(--edge); border-radius: 0.3rem; padding: 0.6rem 0.8rem; }
+summary { font-weight: 600; cursor: pointer; }
+details > div { margin-top: 0.6rem; }
+.soft { color: var(--soft); }
+.answer { display: grid; gap: 0.35rem; padding: 0.8rem; border-radius: 0.3rem; background: var(--mark); overflow-wrap: anywhere; }
+.answer:empty { display: none; }
+.answer > p:first-child { font-size: 1.15rem; font-weight: 700; }
+.answer[data-result="valid"] > p:first-child, .answer[data-result="yes"] > p:first-child, .answer[data-result="accepted"] > p:first-child { color: var(--good); }
+.answer[data-result="invalid"] > p:first-child, .answer[data-result="no"] > p:first-child, .answer[data-result="refused"] > p:first-child { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>NoveraSwap receipt checker</h1>
+  <p>Paste a receipt and press Check. This page works from a disk with no internet connection. It sends nothing, loads nothing and keeps nothing.</p>
+
+  <section aria-labelledby="receipt-heading">
+    <h2 id="receipt-heading">Receipt</h2>
+    <label for="receipt">The receipt, as copied from an order page</label>
+    <textarea id="receipt" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <button type="button" id="check">Check</button>
+    <div class="answer" id="result" role="status" aria-live="polite"></div>
+    <p class="soft" id="keys-in-use"></p>
+  </section>
+
+  <details>
+    <summary>Use a newer key list</summary>
+    <div>
+      <p>This file carries the key list of the day it was made. If the signing key was replaced since, paste the public status answer of the NoveraSwap API here, whole or only its <code>guard.keyManifest</code> part. It is used only if the root key signed it and it is not older than the list in use.</p>
+      <label for="keys">The status answer, or its key list</label>
+      <textarea id="keys" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <button type="button" id="use-keys">Use this key list</button>
+      <div class="answer" id="keys-result" role="status" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>I am the receiver of a payment link</summary>
+    <div>
+      <p>For the receipt of a payment-link order. Enter your address and memo exactly as you made the link with them, and the link's nonce. The page then makes the link's code and the receipt's hash itself and tells you whether the receipt above is for a payment to your address. This part needs no signature and no key list.</p>
+      <label for="address">Your address</label>
+      <input id="address" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <label for="memo">Memo or tag (leave empty if there is none)</label>
+      <input id="memo" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <label for="nonce">The link's nonce (32 characters)</label>
+      <input id="nonce" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <button type="button" id="check-receiver">Check that it pays my address</button>
+      <div class="answer" id="receiver-result" role="status" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <p class="soft">A valid receipt shows what was signed: the destination that was locked for an order, and the deposit address of the route that pays it. It does not show that a payout happened.</p>
+</main>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

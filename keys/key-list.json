@@ -1,0 +1,15 @@
+{
+  "sequence": 1,
+  "issuedAt": "2026-11-05T17:53:22.000Z",
+  "keys": [
+    {
+      "keyId": "gk1",
+      "publicKey": "019f0d1afada2b8e9bc8cdf2b02d0fefcd01d3cfbdd7a5b20963403634969498",
+      "validFrom": "2026-11-05T17:53:22.000Z",
+      "validUntil": null,
+      "status": "active"
+    }
+  ],
+  "rootKeyId": "root1",
+  "rootSignature": "ed25519:1cfd043eab4e6e9dbd9476213acdafd4959b8aee96f1d0530c7e8060b89a4b664301c43879726035878d66d6fd2ca632960e5b9f142c045aec5457faf4054c07"
+}

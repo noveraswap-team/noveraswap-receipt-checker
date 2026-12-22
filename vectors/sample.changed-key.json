@@ -1,0 +1,30 @@
+{
+  "commitment": {
+    "version": 1,
+    "tuple": {
+      "orderId": "GNJGCEGJFQ",
+      "mode": "private",
+      "destAsset": "usdt-trx",
+      "destination": {
+        "address": "TDuFaM7xr1j5svs4xbwZ6s5CiFqdQCHH11",
+        "extraId": null
+      },
+      "refund": null,
+      "secretHash": "sha256:9f0798a9399ba20ba1e3e2dff10ca1641330610a3893d40c90a073782f1a8f05",
+      "createdAt": "2026-12-17T16:34:04.175Z"
+    },
+    "hash": "sha256:d906263b9242ac67b0ddf00fac01dcdedc50dfdcb268635fd7a66e68f42c3354",
+    "signature": "ed25519:88b04de74921ab3d8f386cc8acb81e7f78eb28375bd05caf6b4963d83109f6c7863f27e88de0c93a5216c102a8d4822edc25cf1be84fe460ee4611fd13797803",
+    "guardKeyId": "gk2"
+  },
+  "routeReceipt": {
+    "orderId": "GNJGCEGJFQ",
+    "commitment": "sha256:d906263b9242ac67b0ddf00fac01dcdedc50dfdcb268635fd7a66e68f42c3354",
+    "depositAsset": "usdt-eth",
+    "depositAddress": "0x8Cf24C3d3d213825704fF55Ace82029Ba568dE54",
+    "depositExtraId": null,
+    "verifiedAt": "2026-12-17T16:34:08.121Z",
+    "guardKeyId": "gk1",
+    "signature": "ed25519:7c9389dff305bfb570e94986442ca5bf6220c418fdb1799dba4905557406be6e35c2ecbc7ee20d9f4b7fd120772a92e2e61640e83b0341da71ac1b989ba9e402"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "website": "https://noveraswap.com",
+  "onionService": "http://gjitvelupmqsvgvs2pqnngzjgcvpy2ahkpmq3cxgrvf3c7j3z3suhoid.onion",
+  "statusAnswer": "https://api.noveraswap.com/v1/status",
+  "securityPage": "https://noveraswap.com/security",
+  "supportPage": "https://noveraswap.com/support",
+  "repository": "https://github.com/noveraswap-team/noveraswap-receipt-checker"
+}

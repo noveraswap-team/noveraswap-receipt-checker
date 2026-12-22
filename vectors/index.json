@@ -1,0 +1,250 @@
+{
+  "about": "Every receipt file of this folder with the answer a checker must give for it under keys/key-list.json. \"expected\" is what checker.mjs finds; for a file that must fail it holds the reason. Never send coins to a deposit address in these files.",
+  "vectors": [
+    {
+      "file": "sample.json",
+      "what": "The sample receipt of the site: a real order to an address nobody holds a key for, never paid.",
+      "expected": {
+        "valid": true,
+        "kind": "order",
+        "orderId": "GNJGCEGJFQ",
+        "mode": "private",
+        "destAsset": "usdt-trx",
+        "destination": {
+          "address": "TDuFaM7xr1j5svs4xbwZ6s5CiFqdQCHH11",
+          "extraId": null
+        },
+        "linkCode": null,
+        "refund": null,
+        "hash": "sha256:d906263b9242ac67b0ddf00fac01dcdedc50dfdcb268635fd7a66e68f42c3354",
+        "code": "NV-V432-CEWJ-8AP6",
+        "signedAt": "2026-12-17T16:34:04.175Z",
+        "signedWith": {
+          "keyId": "gk1",
+          "publicKey": "019f0d1afada2b8e9bc8cdf2b02d0fefcd01d3cfbdd7a5b20963403634969498",
+          "validFrom": "2026-11-05T17:53:22.000Z",
+          "validUntil": null,
+          "status": "active"
+        },
+        "route": {
+          "forThisDestination": true,
+          "depositAsset": "usdt-eth",
+          "depositAddress": "0x8Cf24C3d3d213825704fF55Ace82029Ba568dE54",
+          "depositExtraId": null,
+          "verifiedAt": "2026-12-17T16:34:08.121Z",
+          "signedWith": {
+            "keyId": "gk1",
+            "publicKey": "019f0d1afada2b8e9bc8cdf2b02d0fefcd01d3cfbdd7a5b20963403634969498",
+            "validFrom": "2026-11-05T17:53:22.000Z",
+            "validUntil": null,
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "file": "sample.commitment-only.json",
+      "what": "Only the commitment of sample.json, without its route receipt.",
+      "expected": {
+        "valid": true,
+        "kind": "order",
+        "orderId": "GNJGCEGJFQ",
+        "mode": "private",
+        "destAsset": "usdt-trx",
+        "destination": {
+          "address": "TDuFaM7xr1j5svs4xbwZ6s5CiFqdQCHH11",
+          "extraId": null
+        },
+        "linkCode": null,
+        "refund": null,
+        "hash": "sha256:d906263b9242ac67b0ddf00fac01dcdedc50dfdcb268635fd7a66e68f42c3354",
+        "code": "NV-V432-CEWJ-8AP6",
+        "signedAt": "2026-12-17T16:34:04.175Z",
+        "signedWith": {
+          "keyId": "gk1",
+          "publicKey": "019f0d1afada2b8e9bc8cdf2b02d0fefcd01d3cfbdd7a5b20963403634969498",
+          "validFrom": "2026-11-05T17:53:22.000Z",
+          "validUntil": null,
+          "status": "active"
+        },
+        "route": null
+      }
+    },
+    {
+      "file": "sample.changed-destination.json",
+      "what": "The destination address was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-destination-memo.json",
+      "what": "The memo of the destination was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-order.json",
+      "what": "The order id was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-coin.json",
+      "what": "The receiving coin was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-mode.json",
+      "what": "The mode was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-refund.json",
+      "what": "The refund address was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-secret-hash.json",
+      "what": "The hash of the order secret was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-time.json",
+      "what": "The time of the commitment was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-hash.json",
+      "what": "The hash was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "hash_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-destination-and-hash.json",
+      "what": "The destination address was changed and the hash was made again to match it.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-signature.json",
+      "what": "The signature of the commitment was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-key.json",
+      "what": "The commitment names a signing key that is not in the key list.",
+      "expected": {
+        "valid": false,
+        "reason": "key_not_valid"
+      }
+    },
+    {
+      "file": "sample.changed-signature-form.json",
+      "what": "The signature of the commitment is one character short.",
+      "expected": {
+        "valid": false,
+        "reason": "not_a_receipt"
+      }
+    },
+    {
+      "file": "sample.changed-deposit-address.json",
+      "what": "The deposit address was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-deposit-coin.json",
+      "what": "The coin to deposit was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-deposit-memo.json",
+      "what": "The memo of the deposit was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-route-time.json",
+      "what": "The time in the route receipt was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-route-order.json",
+      "what": "The route receipt names another order.",
+      "expected": {
+        "valid": false,
+        "reason": "order_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-route-commitment.json",
+      "what": "The route receipt names another commitment hash.",
+      "expected": {
+        "valid": false,
+        "reason": "commitment_mismatch"
+      }
+    },
+    {
+      "file": "sample.changed-route-signature.json",
+      "what": "The signature of the route receipt was changed.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "file": "sample.changed-route-key.json",
+      "what": "The route receipt names a signing key that is not in the key list.",
+      "expected": {
+        "valid": false,
+        "reason": "key_not_valid"
+      }
+    },
+    {
+      "file": "sample.changed-route-signature-form.json",
+      "what": "The signature of the route receipt is one character short.",
+      "expected": {
+        "valid": false,
+        "reason": "bad_signature"
+      }
+    }
+  ]
+}
